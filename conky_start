@@ -1,0 +1,27 @@
+#!/bin/bash
+
+sleep 1
+conky -c ~/Conky/down.rc &
+conky -c ~/Conky/info.rc &
+conky -c ~/Conky/up.rc &
+sleep 1
+conky -c ~/Conky/hdd.rc &
+conky -c ~/Conky/cpu_left.rc &
+conky -c ~/Conky/cpu_center.rc &
+conky -c ~/Conky/cpu_right.rc &
+conky -c ~/Conky/mem.rc &
+sleep 1
+conky -c ~/Conky/down_anim.rc &
+conky -c ~/Conky/up_anim.rc &
+conky -c ~/Conky/hdd_anim.rc &
+conky -c ~/Conky/mem_anim.rc &
+conky -c ~/Conky/cpu_anim.rc &
+conky -c ~/Conky/weather_anim.rc &
+sleep 1
+conky -c ~/Conky/process.rc &
+conky -c ~/Conky/battery.rc &
+conky -c ~/Conky/weather.rc &
+sleep 1
+conky -c ~/Conky/battery_anim.rc &
+conky -c ~/Conky/process_anim.rc &
+exit

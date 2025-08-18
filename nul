@@ -1,0 +1,19 @@
+
+7-Zip (a) [64] 16.02 : Copyright (c) 1999-2016 Igor Pavlov : 2016-05-21
+p7zip Version 16.02 (locale=en_US.UTF-8,Utf16=on,HugeFiles=on,64 bits,12 CPUs QEMU Virtual CPU version 2.5+ (60FB1),ASM,AES-NI)
+
+Scanning the drive for archives:
+1 file, 133686 bytes (131 KiB)
+
+Extracting archive: /home/user/Downloads/133572-Future_blue.zip
+--
+Path = /home/user/Downloads/133572-Future_blue.zip
+Type = zip
+Physical Size = 133686
+
+Everything is Ok
+
+Folders: 6
+Files: 15
+Size:       249680
+Compressed: 133686

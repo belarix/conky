@@ -1,0 +1,72 @@
+conky.config = {
+-- Conky settings --
+    update_interval = 0.2,							--frissítési idővallum másodpercben
+    background = true,								--áttetsző háttér
+    cpu_avg_samples = 2,							--cpu pontosabb monitorozásához
+    net_avg_samples = 2,							--internet pontosabb monitorozása
+    diskio_avg_samples = 2, 						--meghajtó pontosabb monitorozásához
+    override_utf8_locale = true,					--karakterkódolás felülbírálása
+    double_buffer = true,							--nem villodzik az ablak
+    no_buffers  = true,
+    text_buffer_size = 256, 						--szöveg buffer mérete
+    imlib_cache_size = 10,
+    max_user_text = 15000,
+    format_human_readable = true,					--mértékegységek nem bájtokban
+
+-- Window specifications --
+    own_window = true,  							--saját ablakbeállítások bekapcsolása
+    own_window_type = 'normal',   					--ablaktípusok, override=ablakmenedzser szabályi nem vonatkoznak rá, desktop=díszítés nélküli panel=mindig felül,  dock=mindig felül, normal=normál
+    own_window_transparent = false,  				--conky ablak átlátszóvá válik
+    own_window_argb_visual = true,  				--átlátszó ablak
+    own_window_argb_value = 0,      				--átlátszóság mértéke 0-255
+    own_window_hints = 'undecorated,sticky,below,skip_taskbar,skip_pager', 	--ablak tulajdonságai below=alultartás skip_taskbar=tálca mellőzése undecorated=keret és gombok eltávolítása override=ablakkezelő felülbírálása sticky=minden munkaterületen
+    own_window_title = 'video2',
+    minimum_width = 730,        					--minimum szélesség
+    minimum_height = 250, 							--minimum magasság
+    alignment = 'top_left', 						--jobb felső sarokba igazít
+    gap_x = 500,   								    --x irányba eltolás
+    gap_y = 360, 								    --y irányba eltolás
+
+-- Graphics settings --
+    draw_shades = false, 							--szöveg árnyékolása
+    draw_outline = false,							--körülrajzolás
+    draw_borders = false,							--téglalap alakú keretet rajzol
+    draw_graph_borders = false, 					--keret a grafikon köré
+    border_width = 0, 								--keret vastagsága
+
+-- Text settings --
+    use_xft = true, 								--élsimítás
+    font = 'Ubuntu:size=7',          				--alapértelmezett betütípus
+    color0 = '39c9c4',								--előre meghatározott szín
+    color1 = 'd59704',
+    color2 = '794e64',
+
+    
+};
+
+conky.text = [[
+${if_updatenr 01}${image ~/.conky/images/anim4/11.png -s 210x210 -p 0,20}${endif}
+${if_updatenr 02}${image ~/.conky/images/anim4/12.png -s 210x210 -p 0,20}${endif}
+${if_updatenr 03}${image ~/.conky/images/anim4/13.png -s 210x210 -p 0,20}${endif}
+${if_updatenr 04}${image ~/.conky/images/anim4/14.png -s 210x210 -p 0,20}${endif}
+${if_updatenr 05}${image ~/.conky/images/anim4/15.png -s 210x210 -p 0,20}${endif}
+${if_updatenr 06}${image ~/.conky/images/anim4/16.png -s 210x210 -p 0,20}${endif}
+${if_updatenr 07}${image ~/.conky/images/anim4/17.png -s 210x210 -p 0,20}${endif}
+${if_updatenr 08}${image ~/.conky/images/anim4/18.png -s 210x210 -p 0,20}${endif}
+${if_updatenr 01}${image ~/.conky/images/anim4/01.png -s 250x250 -p 240,0}${endif}
+${if_updatenr 02}${image ~/.conky/images/anim4/02.png -s 250x250 -p 240,0}${endif}
+${if_updatenr 03}${image ~/.conky/images/anim4/03.png -s 250x250 -p 240,0}${endif}
+${if_updatenr 04}${image ~/.conky/images/anim4/04.png -s 250x250 -p 240,0}${endif}
+${if_updatenr 05}${image ~/.conky/images/anim4/05.png -s 250x250 -p 240,0}${endif}
+${if_updatenr 06}${image ~/.conky/images/anim4/06.png -s 250x250 -p 240,0}${endif}
+${if_updatenr 07}${image ~/.conky/images/anim4/07.png -s 250x250 -p 240,0}${endif}
+${if_updatenr 08}${image ~/.conky/images/anim4/08.png -s 250x250 -p 240,0}${endif}
+${if_updatenr 01}${image ~/.conky/images/anim4/11.png -s 210x210 -p 520,20}${endif}
+${if_updatenr 02}${image ~/.conky/images/anim4/12.png -s 210x210 -p 520,20}${endif}
+${if_updatenr 03}${image ~/.conky/images/anim4/13.png -s 210x210 -p 520,20}${endif}
+${if_updatenr 04}${image ~/.conky/images/anim4/14.png -s 210x210 -p 520,20}${endif}
+${if_updatenr 05}${image ~/.conky/images/anim4/15.png -s 210x210 -p 520,20}${endif}
+${if_updatenr 06}${image ~/.conky/images/anim4/16.png -s 210x210 -p 520,20}${endif}
+${if_updatenr 07}${image ~/.conky/images/anim4/17.png -s 210x210 -p 520,20}${endif}
+${if_updatenr 08}${image ~/.conky/images/anim4/18.png -s 210x210 -p 520,20}${endif}
+]];

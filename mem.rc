@@ -1,0 +1,62 @@
+conky.config = {
+-- Conky settings --
+    update_interval = 1,							--frissítési idővallum másodpercben
+    background = true,								--áttetsző háttér
+    cpu_avg_samples = 2,							--cpu pontosabb monitorozásához
+    net_avg_samples = 2,							--internet pontosabb monitorozása
+    diskio_avg_samples = 2, 						--meghajtó pontosabb monitorozásához
+    override_utf8_locale = true,					--karakterkódolás felülbírálása
+    double_buffer = true,							--nem villodzik az ablak
+    no_buffers  = true,
+    text_buffer_size = 256, 						--szöveg buffer mérete
+    imlib_cache_size = 10,
+    max_user_text = 15000,
+    format_human_readable = true,					--mértékegységek nem bájtokban
+
+-- Window specifications --
+    own_window = true,  							--saját ablakbeállítások bekapcsolása
+    own_window_type = 'normal',   					--ablaktípusok, override=ablakmenedzser szabályi nem vonatkoznak rá, desktop=díszítés nélküli panel=mindig felül,  dock=mindig felül, normal=normál
+    own_window_transparent = false,  				--conky ablak átlátszóvá válik
+    own_window_argb_visual = true,  				--átlátszó ablak
+    own_window_argb_value = 0,      				--átlátszóság mértéke 0-255
+    own_window_hints = 'undecorated,sticky,below,skip_taskbar,skip_pager', 	--ablak tulajdonságai below=alultartás skip_taskbar=tálca mellőzése undecorated=keret és gombok eltávolítása override=ablakkezelő felülbírálása sticky=minden munkaterületen
+    own_window_title = 'mem',
+    minimum_width = 1680,        					--minimum szélesség
+    minimum_height = 280, 							--minimum magasság
+    alignment = 'top_left', 						--jobb felső sarokba igazít
+    gap_x = 30,   								    --x irányba eltolás
+    gap_y = 345, 								    --y irányba eltolás
+
+-- Graphics settings --
+    draw_shades = false, 							--szöveg árnyékolása
+    draw_outline = false,							--körülrajzolás
+    draw_borders = false,							--téglalap alakú keretet rajzol
+    draw_graph_borders = false, 					--keret a grafikon köré
+    border_width = 0, 								--keret vastagsága
+
+-- Text settings --
+    use_xft = true, 								--élsimítás
+    font = 'Ubuntu:size=7',          				--alapértelmezett betütípus
+    color0 = '39c9c4',								--előre meghatározott szín
+    color1 = 'd59704',
+    color2 = '794e64',
+
+    lua_load = '~/.conky/lua/mem.lua',
+    lua_draw_hook_pre = 'main_bars',
+    
+};
+
+conky.text = [[
+${image ~/.conky/images/mem.png -p 0,0}
+${if_updatenr 1}${image ~/.conky/images/anim2/an01.png -p 35,39 -s 100x200}${endif}${if_updatenr 2}${image ~/.conky/images/anim2/an02.png -p 35,39 -s 100x200}${endif}${if_updatenr 3}${image ~/.conky/images/anim2/an03.png -p 35,39 -s 100x200}${endif}${if_updatenr 4}${image ~/.conky/images/anim2/an04.png -p 35,39 -s 100x200}${endif}${if_updatenr 5}${image ~/.conky/images/anim2/an05.png -p 35,39 -s 100x200}${endif}
+${if_updatenr 6}${image ~/.conky/images/anim2/an06.png -p 35,39 -s 100x200}${endif}${if_updatenr 7}${image ~/.conky/images/anim2/an07.png -p 35,39 -s 100x200}${endif}${if_updatenr 8}${image ~/.conky/images/anim2/an08.png -p 35,39 -s 100x200}${endif}${if_updatenr 9}${image ~/.conky/images/anim2/an09.png -p 35,39 -s 100x200}${endif}${if_updatenr 10}${image ~/.conky/images/anim2/an10.png -p 35,39 -s 100x200}${endif}
+${if_updatenr 11}${image ~/.conky/images/anim2/an11.png -p 35,39 -s 100x200}${endif}${if_updatenr 12}${image ~/.conky/images/anim2/an12.png -p 35,39 -s 100x200}${endif}${if_updatenr 13}${image ~/.conky/images/anim2/an13.png -p 35,39 -s 100x200}${endif}${if_updatenr 14}${image ~/.conky/images/anim2/an14.png -p 35,39 -s 100x200}${endif}${if_updatenr 15}${image ~/.conky/images/anim2/an15.png -p 35,39 -s 100x200}${endif}${if_updatenr 16}${image ~/.conky/images/anim2/an16.png -p 35,39 -s 100x200}${endif}${if_updatenr 17}${image ~/.conky/images/anim2/an17.png -p 35,39 -s 100x200}${endif}${if_updatenr 18}${image ~/.conky/images/anim2/an18.png -p 35,39 -s 100x200}${endif}${if_updatenr 19}${image ~/.conky/images/anim2/an19.png -p 35,39 -s 100x200}${endif}${if_updatenr 20}${image ~/.conky/images/anim2/an20.png -p 35,39 -s 100x200}${endif}
+${if_updatenr 21}${image ~/.conky/images/anim2/an21.png -p 35,39 -s 100x200}${endif}${if_updatenr 22}${image ~/.conky/images/anim2/an22.png -p 35,39 -s 100x200}${endif}
+${goto 300}${voffset 37}Used${goto 350}Free
+${image ~/.conky/images/separator-h-2.png -p 257,110 -s 130x1}
+${voffset 5}${goto 260}Ram${goto 300}${mem}${goto 350}${memeasyfree}
+${voffset 5}${goto 260}Swap${goto 300}${swap}${goto 350}${swapfree}
+${image ~/.conky/images/separator-h-2.png -p 257,155 -s 130x1}
+${voffset 61}${goto 185}Ram${goto 225}Swap
+${font :size=6}${voffset -1}${goto 175}${memmax}${goto 220}${swapmax}
+]];

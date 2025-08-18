@@ -1,0 +1,63 @@
+conky.config = {
+-- Conky settings --
+    update_interval = 1,							--frissítési idővallum másodpercben
+    background = true,								--áttetsző háttér
+    cpu_avg_samples = 2,							--cpu pontosabb monitorozásához
+    net_avg_samples = 2,							--internet pontosabb monitorozása
+    diskio_avg_samples = 2, 						--meghajtó pontosabb monitorozásához
+    override_utf8_locale = true,					--karakterkódolás felülbírálása
+    double_buffer = true,							--nem villodzik az ablak
+    no_buffers  = true,
+    text_buffer_size = 256, 						--szöveg buffer mérete
+    imlib_cache_size = 10,
+    max_user_text = 15000,
+    format_human_readable = true,					--mértékegységek nem bájtokban
+
+-- Window specifications --
+    own_window = true,  							--saját ablakbeállítások bekapcsolása
+    own_window_type = 'normal',   					--ablaktípusok, override=ablakmenedzser szabályi nem vonatkoznak rá, desktop=díszítés nélküli panel=mindig felül,  dock=mindig felül, normal=normál
+    own_window_transparent = false,  				--conky ablak átlátszóvá válik
+    own_window_argb_visual = true,  				--átlátszó ablak
+    own_window_argb_value = 0,      				--átlátszóság mértéke 0-255
+    own_window_hints = 'undecorated,sticky,below,skip_taskbar,skip_pager', 	--ablak tulajdonságai below=alultartás skip_taskbar=tálca mellőzése undecorated=keret és gombok eltávolítása override=ablakkezelő felülbírálása sticky=minden munkaterületen
+    own_window_title = 'process',
+    minimum_width = 390,        					--minimum szélesség
+    minimum_height = 380, 							--minimum magasság
+    alignment = 'top_left', 						--jobb felső sarokba igazít
+    gap_x = 25,   								    --x irányba eltolás
+    gap_y = 750, 								    --y irányba eltolás
+
+-- Graphics settings --
+    draw_shades = false, 							--szöveg árnyékolása
+    draw_outline = false,							--körülrajzolás
+    draw_borders = false,							--téglalap alakú keretet rajzol
+    draw_graph_borders = false, 					--keret a grafikon köré
+    border_width = 0, 								--keret vastagsága
+
+-- Text settings --
+    use_xft = true, 								--élsimítás
+    font = 'Ubuntu:size=7',          				--alapértelmezett betütípus
+    color0 = '39c9c4',								--előre meghatározott szín
+    color1 = 'd59704',
+    color2 = '794e64',
+
+    
+};
+
+conky.text = [[
+${image ~/.conky/images/task.png -p 0,0}
+${alignr 30}${voffset -10}${font :size=10}${color0}Top Process${font}${color}
+${voffset 5}${goto 17}mem
+${color2}${voffset 3}${goto 26}${font :size=8}1${voffset -8}${alignc 40}${top_mem mem 1} % ${voffset 8}${goto 176}${top_mem name 1}${alignr 25}${top_mem mem_res 1}
+${color1}${voffset 16}${goto 26}2${voffset -8}${alignc 40}${top_mem mem 2} % ${voffset 8}${goto 176}${top_mem name 2}${alignr 25}${top_mem mem_res 2}
+${voffset 16}${goto 26}3${voffset -8}${alignc 40}${top_mem mem 3} % ${voffset 8}${goto 176}${top_mem name 3}${alignr 25}${top_mem mem_res 3}
+${voffset 16}${goto 26}4${voffset -8}${alignc 40}${top_mem mem 4} % ${voffset 8}${goto 176}${top_mem name 4}${alignr 25}${top_mem mem_res 4}
+${voffset 15}${goto 26}5${voffset -8}${alignc 40}${top_mem mem 5} % ${voffset 8}${goto 176}${top_mem name 5}${alignr 25}${top_mem mem_res 5}${color}
+${voffset 1}${goto 17}cpu
+${color2}${voffset 2}${goto 26}1${voffset -8}${alignc 40}${top cpu 1} % ${voffset 8}${goto 176}${top name 1}${alignr 25}${top mem_res 1}
+${color1}${voffset 16}${goto 26}2${voffset -8}${alignc 40}${top cpu 2} % ${voffset 8}${goto 176}${top name 2}${alignr 25}${top mem_res 2}
+${voffset 16}${goto 26}3${voffset -8}${alignc 40}${top cpu 3} % ${voffset 8}${goto 176}${top name 3}${alignr 25}${top mem_res 3}
+${voffset 16}${goto 26}4${voffset -8}${alignc 40}${top cpu 4} % ${voffset 8}${goto 176}${top name 4}${alignr 25}${top mem_res 4}
+${voffset 16}${goto 26}5${voffset -8}${alignc 40}${top cpu 5} % ${voffset 8}${goto 176}${top name 5}${alignr 25}${top mem_res 5}
+${alignr 30}${voffset 20}${font :size=10}${color0}Total: ${processes} - Runing:${running_processes}${font}${color}
+]];

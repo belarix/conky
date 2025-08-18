@@ -1,0 +1,58 @@
+conky.config = {
+-- Conky settings --
+    update_interval = 1,							--frissítési idővallum másodpercben
+    background = true,								--áttetsző háttér
+    cpu_avg_samples = 2,							--cpu pontosabb monitorozásához
+    net_avg_samples = 2,							--internet pontosabb monitorozása
+    diskio_avg_samples = 2, 						--meghajtó pontosabb monitorozásához
+    override_utf8_locale = true,					--karakterkódolás felülbírálása
+    double_buffer = true,							--nem villodzik az ablak
+    no_buffers  = true,
+    text_buffer_size = 256, 						--szöveg buffer mérete
+    imlib_cache_size = 10,
+    max_user_text = 15000,
+    format_human_readable = true,					--mértékegységek nem bájtokban
+
+-- Window specifications --
+    own_window = true,  							--saját ablakbeállítások bekapcsolása
+    own_window_type = 'normal',   					--ablaktípusok, override=ablakmenedzser szabályi nem vonatkoznak rá, desktop=díszítés nélküli panel=mindig felül,  dock=mindig felül, normal=normál
+own_window_transparent = true,  				--conky ablak átlátszóvá válik
+own_window_argb_visual = true,  				--átlátszó ablak
+own_window_argb_value = 0,      				--átlátszóság mértéke 0-255
+    own_window_hints = 'undecorated,sticky,below,skip_taskbar,skip_pager', 	--ablak tulajdonságai below=alultartás skip_taskbar=tálca mellőzése undecorated=keret és gombok eltávolítása override=ablakkezelő felülbírálása sticky=minden munkaterületen
+    own_window_title = 'net',
+minimum_width = 530,        					--minimum szélesség
+minimum_height = 300, 							--minimum magasság
+alignment = 'top_left', 						--jobb felső sarokba igazít
+gap_x = 1340,  								    --x irányba eltolás
+gap_y = 20, 								    --y irányba eltolás
+
+-- Graphics settings --
+    draw_shades = false, 							--szöveg árnyékolása
+    draw_outline = false,							--körülrajzolás
+    draw_borders = false,							--téglalap alakú keretet rajzol
+    draw_graph_borders = false, 					--keret a grafikon köré
+    border_width = 0, 								--keret vastagsága
+
+-- Text settings --
+    use_xft = true, 								--élsimítás
+    font = 'Ubuntu:size=7',          				--alapértelmezett betütípus
+    color0 = '39c9c4',								--előre meghatározott szín
+    color1 = 'd59704',
+    color2 = '794e64',
+    
+    lua_load = '~/.conky/lua/battery.lua',
+    lua_draw_hook_post = 'main_bars',
+};
+
+conky.text = [[
+${image ~/.conky/images/net.png -p 0,0}
+${goto 390}${voffset 8}${color0}${font :bold:size=8}BATTERY STATUS
+${goto 24}${downspeedgraph eth0 95,400 1d1501 d59704}
+${goto 24}${voffset 34}${upspeedgraph eth0 -95,400 1b1217 794e64}
+${goto 50}${voffset 45}${font :bold:size=6}Download Speed${goto 150}${downspeed eth0}${goto 250}Total Download${goto 350}${totaldown eth0}
+${goto 50}Upload Speed${goto 150}${upspeed eth0}${goto 250}Total Upload${goto 350}${totalup eth0}
+${goto 50}${voffset 2}SSID:${goto 80}${wireless_essid eth0} - ${wireless_bitrate eth0}${goto 200}Signal:${goto 240}${wireless_link_qual eth0}%${alignr 110}${font :bold:size=8}${addr eth0}
+${goto 30}${voffset 8}LOCATING AREA${alignr 110}${execi 3600 wget -q -O - http://icanhazip.com}
+${alignc -195}${voffset -60}${battery_percent BAT0}%
+]];
